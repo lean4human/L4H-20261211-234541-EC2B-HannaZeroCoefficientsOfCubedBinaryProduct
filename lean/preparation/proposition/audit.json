@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the functional equation alone leaves the coefficient free. The product fixes it to one, which Lean imposes explicitly.",
+      "clause": "integer-generating-series",
+      "conclusion": "Coefficient extraction from the normalized series supplies exactly the integer on the left side of each vanishing equivalence.",
+      "definitions": "The integer sequence is read by extracting the coefficients of the formal power series. The source defines those coefficients by the expansion of the cubed binary product.",
+      "dependencies": "The target imports Mathlib for integer power series and substitution. Formulas One and Two of the OEIS entry identify the product and the equation.",
+      "hypotheses": "Every factor of the product has constant term one. Removing the first cubic factor leaves the same product evaluated at the square of the indeterminate, exactly the displayed Lean equation.",
+      "nonvacuity": "The coefficientwise product supplies a series satisfying both hypotheses. In every positive degree the functional equation determines its coefficient from strictly lower degrees.",
+      "quantifiers": "Lean quantifies over integer formal power series and restricts each to the two properties that characterize the single series of the source.",
+      "scope_and_credit": "Paul D. Hanna is credited for the entry and its third conjecture. The functional equation serves as the definition of the same generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the product of constant terms is one. Factors first appearing at the given degree are retained by the non-strict bound in the manuscript.",
+      "clause": "coefficientwise-product",
+      "conclusion": "Coefficient stabilization gives the normalized product. Reindexing the factors after removing the first gives the substitution equation used in the target.",
+      "definitions": "A factor with binary exponent above the degree has constant coefficient one and every positive term starts beyond that degree. Cubing preserves this bound.",
+      "dependencies": "The formal substitution is at the square of the indeterminate, whose constant coefficient is zero. Products and coefficient extraction use Mathlib.",
+      "hypotheses": "The source works in formal power series over the integers. For each degree, a finite product suffices to determine the coefficient, and no analytic convergence assumption enters.",
+      "nonvacuity": "The eventually constant truncations in each degree specify an actual power series over the integers and satisfy the equation.",
+      "quantifiers": "The local finiteness assertion applies to each nonnegative degree, and the index of each factor is a natural number.",
+      "scope_and_credit": "The assumption explains the formal interpretation of Hanna’s product and imposes no restrictions on which natural degrees the conjecture covers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton containing exponent zero gives sum one and the first allowed index two. At degree zero and degree one every nonempty witness is too large.",
+      "clause": "positive-a000695-witness",
+      "conclusion": "For each positive sequence term, adding one to its listed index gives three times the same power sum. Every Lean witness has a corresponding positive sequence index.",
+      "definitions": "The positive terms of A000695 are precisely the finite sums of distinct powers of four from nonempty sets of nonnegative exponents. The set representation enforces distinctness.",
+      "dependencies": "Hanna’s comment identifies A000695 by its sums of distinct powers of four. Mathlib provides finite sets, their sums, and natural powers.",
+      "hypotheses": "The empty sum equals the initial term of the sequence, while each nonempty sum is positive. The condition of nonemptiness encodes exactly the positive-index restriction.",
+      "nonvacuity": "Nonempty finite sets of nonnegative exponents exist. The smallest such power sum occurs in the original example of the conjectured zero indices.",
+      "quantifiers": "Each witness on the source side is an integer index at least one. Each Lean witness is a nonempty finite set of natural exponents.",
+      "scope_and_credit": "The characterization by the positive terms of A000695 belongs to Hanna’s third conjecture. The finite set expresses the same witness without relying on the sequence enumeration in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the coefficient is one and the witness condition fails. The shift by one expresses the source subtraction in natural arithmetic without truncation.",
+      "clause": "all-indices-biconditional",
+      "conclusion": "Every vanishing coefficient is asserted to have a witness of the stated form, and every index with such a witness is asserted to have a vanishing coefficient.",
+      "definitions": "A vanishing coefficient means equality to zero in the integers. The right side uses a nonempty finite sum of distinct powers of four.",
+      "dependencies": "The biconditional uses integer coefficient equality and the natural index equation. Its statement depends on the defining series and the positive-index description of A000695.",
+      "hypotheses": "The constant term and functional equation characterize the intended series. There are no additional restrictions on the natural index.",
+      "nonvacuity": "The normalized series exists, making the statement a claim about its actual coefficients. The source lists degree two as its first example of vanishing.",
+      "quantifiers": "The OEIS offset starts the integer indices at zero. The Lean natural number quantifier covers precisely every such index inside the normalized series hypotheses.",
+      "scope_and_credit": "This is Hanna’s exact third conjecture in the fourth Comments paragraph. The preceding conjecture concerns divisibility of two residue classes and has a separate formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1aee0a014390fcdc7b94a255817f749781d7c8cc4d2ce5e5ecc1bc89521199df",
+  "repository": "lean4human/L4H-20261211-234541-EC2B-HannaZeroCoefficientsOfCubedBinaryProduct",
+  "reviewer_operation": "site-review-gkPeGp2uNVkuQ7SuVu8K9C1663OvFWmN27jRKauOOc4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS Offset, first two formulas, and fourth Comments paragraph jointly determine the coefficient sequence, its starting index, and the complete conjecture. In each degree the defining product stabilizes and has constant coefficient one. Removing its first factor yields the normalized equation in Lean. In positive degrees, substitution by the square means that each term of the coefficient recurrence refers to a strictly smaller index, so this equation and the normalization determine the same series. The natural degree quantifier covers the full source range. The positive A000695 terms correspond exactly to nonempty exponent sets. Adding one preserves the source equality, and the Lean biconditional preserves both implications. The full third conjecture is thereby represented.",
+  "source_digest": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39",
+  "target_id": "proposition"
+}

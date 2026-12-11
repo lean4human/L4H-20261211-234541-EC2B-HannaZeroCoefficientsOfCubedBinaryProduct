@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the integers $a(n)$ by\n$$\\sum_{n\\ge 0} a(n)x^n=\\prod_{j\\ge 0}(1-x^{2^j})^3.$$",
+      "id": "integer-generating-series",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is interpreted coefficientwise in the ring of formal power series over the integers. In degree $n$, only factors with $2^j\\le n$ can affect the coefficient.",
+      "id": "coefficientwise-product",
+      "lean_fragment": "    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(k)$ be the term of index $k$ in OEIS A000695, the increasing sequence of finite sums of distinct powers of four with nonnegative integer exponents. The empty sum gives $b(0)=0$.\n\nHanna conjectured that for every integer $n\\ge 0$,\n$$a(n)=0\\quad\\Longleftrightarrow\\quad\\exists\\, k\\in\\mathbb{Z}_{\\ge 1}\\quad n=3b(k)-1.$$",
+      "id": "positive-a000695-witness",
+      "lean_fragment": "      ∃ indices : Finset ℕ,\n        indices.Nonempty ∧ n + 1 = 3 * Finset.sum indices (fun j => (4 : ℕ) ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n\\ge 0$,\n$$a(n)=0\\quad\\Longleftrightarrow\\quad\\exists\\, k\\in\\mathbb{Z}_{\\ge 1}\\quad n=3b(k)-1.$$",
+      "id": "all-indices-biconditional",
+      "lean_fragment": "    ∀ n : ℕ, PowerSeries.coeff n A = 0 ↔\n      ∃ indices : Finset ℕ,\n        indices.Nonempty ∧ n + 1 = 3 * Finset.sum indices (fun j => (4 : ℕ) ^ j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2db3599e0b1f93583811bc8bb6098203750deb2a",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full characterization for all nonnegative indices. The witness uses the positive terms of the sequence of sums of distinct powers of four.",
+      "credit": "Paul D. Hanna posed the zero-coefficient conjecture in the fourth Comments paragraph of OEIS entry A373308, dated June 20, 2024. OEIS entry A000695 describes the witness sequence.",
+      "motivation": "Hanna asks which coefficients vanish in the cube of the formal product built from successive powers of two.",
+      "statement": "Define the integers $a(n)$ by\n$$\\sum_{n\\ge 0} a(n)x^n=\\prod_{j\\ge 0}(1-x^{2^j})^3.$$\nLet $b(k)$ be the term of index $k$ in OEIS A000695, the increasing sequence of finite sums of distinct powers of four with nonnegative integer exponents. The empty sum gives $b(0)=0$.\n\nHanna conjectured that for every integer $n\\ge 0$,\n$$a(n)=0\\quad\\Longleftrightarrow\\quad\\exists\\, k\\in\\mathbb{Z}_{\\ge 1}\\quad n=3b(k)-1.$$",
+      "title": "Hanna’s conjecture on the zero coefficients of OEIS A373308"
+    },
+    "zh": {
+      "contribution": "形式化覆盖所有非负下标，完整表述系数为零的充要条件，并用互异的四的幂的非空有限和来表达见证。",
+      "credit": "保罗·D·汉纳在二〇二四年六月二十日署名的 OEIS 条目 A373308 评论栏第四段提出这条猜想。见证所用数列见 OEIS 条目 A000695。",
+      "motivation": "汉纳研究由二的各次幂确定的形式乘积立方，并猜想哪些次数的整数系数恰好为零。",
+      "statement": "由下式定义整数系数 $a(n)$：\n$$\\sum_{n\\ge 0} a(n)x^n=\\prod_{j\\ge 0}(1-x^{2^j})^3.$$\n设 $b(k)$ 是 OEIS A000695 中下标为 $k$ 的项。该数列将底数为四且指数为非负整数的互异幂的有限和按递增顺序排列，空和给出 $b(0)=0$。\n\n汉纳猜想，对每个整数 $n\\ge 0$，都有\n$$a(n)=0\\quad\\Longleftrightarrow\\quad\\exists\\, k\\in\\mathbb{Z}_{\\ge 1}\\quad n=3b(k)-1.$$",
+      "title": "汉纳关于 OEIS A373308 零系数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234541-EC2B-HannaZeroCoefficientsOfCubedBinaryProduct",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient is one, the empty witness is excluded, and the first possible witness is the singleton consisting of exponent zero.",
+    "correspondence": {
+      "conclusion": "At every natural index, the coefficient equals zero if and only if one plus the index is three times a nonempty sum of distinct powers of four.",
+      "correspondence": "The normalized substitution equation gives the same coefficients. Nonempty finite sets represent exactly the positive sequence terms, and adding one preserves the source index equality.",
+      "definitions": "The generating series is the coefficientwise formal product in the source. A000695 enumerates the finite sums of distinct powers of four in increasing order.",
+      "hypotheses": "The normalized integer power series satisfies the substitution equation obtained by removing the first factor. These two properties specify the product uniquely.",
+      "reviewer": "site-review-gkPeGp2uNVkuQ7SuVu8K9C1663OvFWmN27jRKauOOc4",
+      "scope": "The target covers the entire third conjecture. The neighboring divisibility and Thue–Morse congruence conjectures are separate claims in the same entry.",
+      "source_statement": "The third conjecture in the fourth Comments paragraph gives the zero coefficients exactly through the positive-index terms of A000695."
+    },
+    "dependencies": "The target uses Mathlib’s formal power series and finite sets. The source correspondence uses the OEIS offset, generating equation, and definition of the witness sequence.",
+    "domains": "The coefficients are integers. Degrees and exponents are natural numbers, and the OEIS witness index starts at one.",
+    "nonvacuity": "The coefficientwise product realizes the two hypotheses. For each positive degree the coefficient equation uses earlier degrees, giving uniqueness.",
+    "preparer": "site-publication-2db3599e0b1f93583811bc8bb6098203750deb2a",
+    "reviewer": "site-review-gkPeGp2uNVkuQ7SuVu8K9C1663OvFWmN27jRKauOOc4",
+    "source_sha256": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39",
+    "target_digest": "1f59f577bbdece3e18646aefcbd7f9c95a814f10d283ab0331ffeb25152dbc0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Third conjecture in the fourth paragraph of the Comments section of OEIS A373308.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is recorded under Paul D. Hanna’s authorship in the OEIS entry dated June 20, 2024.",
+    "revision": "2db3599e0b1f93583811bc8bb6098203750deb2a",
+    "sha256": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39"
+  },
+  "source_digest": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39",
+  "sources": {
+    "README.md": {
+      "sha256": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →\n    ∀ n : ℕ, PowerSeries.coeff n A = 0 ↔\n      ∃ indices : Finset ℕ,\n        indices.Nonempty ∧ n + 1 = 3 * Finset.sum indices (fun j => (4 : ℕ) ^ j)\n",
+    "state": "preparing",
+    "target_digest": "1f59f577bbdece3e18646aefcbd7f9c95a814f10d283ab0331ffeb25152dbc0e"
+  },
+  "target_id": "proposition"
+}
