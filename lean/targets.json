@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234541-EC2B-HannaZeroCoefficientsOfCubedBinaryProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the integers $a(n)$ by\n$$\\sum_{n\\ge 0} a(n)x^n=\\prod_{j\\ge 0}(1-x^{2^j})^3.$$\nLet $b(k)$ be the term of index $k$ in OEIS A000695, the increasing sequence of finite sums of distinct powers of four with nonnegative integer exponents. The empty sum gives $b(0)=0$.\n\nHanna conjectured that for every integer $n\\ge 0$,\n$$a(n)=0\\quad\\Longleftrightarrow\\quad\\exists\\, k\\in\\mathbb{Z}_{\\ge 1}\\quad n=3b(k)-1.$$",
+          "title": "Hanna’s conjecture on the zero coefficients of OEIS A373308",
+          "value": "It specifies exactly which integer coefficients of the generating series vanish by describing their indices through sums of distinct powers of four."
+        },
+        "zh": {
+          "statement": "由下式定义整数系数 $a(n)$：\n$$\\sum_{n\\ge 0} a(n)x^n=\\prod_{j\\ge 0}(1-x^{2^j})^3.$$\n设 $b(k)$ 是 OEIS A000695 中下标为 $k$ 的项。该数列将底数为四且指数为非负整数的互异幂的有限和按递增顺序排列，空和给出 $b(0)=0$。\n\n汉纳猜想，对每个整数 $n\\ge 0$，都有\n$$a(n)=0\\quad\\Longleftrightarrow\\quad\\exists\\, k\\in\\mathbb{Z}_{\\ge 1}\\quad n=3b(k)-1.$$",
+          "title": "汉纳关于 OEIS A373308 零系数的猜想",
+          "value": "这条猜想用互异的四的幂之和刻画生成函数中所有恰为零的整数系数的下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Third conjecture in the fourth paragraph of the Comments section of OEIS A373308.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is recorded under Paul D. Hanna’s authorship in the OEIS entry dated June 20, 2024.",
+        "revision": "2db3599e0b1f93583811bc8bb6098203750deb2a",
+        "sha256": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39"
+      },
+      "state": "preparing",
+      "target_digest": "1f59f577bbdece3e18646aefcbd7f9c95a814f10d283ab0331ffeb25152dbc0e"
+    }
+  }
 }
