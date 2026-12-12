@@ -24,6 +24,30 @@
           "value": "这条猜想用互异的四的幂之和刻画生成函数中所有恰为零的整数系数的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient is one, the empty witness is excluded, and the first possible witness is the singleton consisting of exponent zero.",
+        "correspondence": {
+          "conclusion": "At every natural index, the coefficient equals zero if and only if one plus the index is three times a nonempty sum of distinct powers of four.",
+          "correspondence": "The normalized substitution equation gives the same coefficients. Nonempty finite sets represent exactly the positive sequence terms, and adding one preserves the source index equality.",
+          "definitions": "The generating series is the coefficientwise formal product in the source. A000695 enumerates the finite sums of distinct powers of four in increasing order.",
+          "hypotheses": "The normalized integer power series satisfies the substitution equation obtained by removing the first factor. These two properties specify the product uniquely.",
+          "reviewer": "site-review-gkPeGp2uNVkuQ7SuVu8K9C1663OvFWmN27jRKauOOc4",
+          "scope": "The target covers the entire third conjecture. The neighboring divisibility and Thue–Morse congruence conjectures are separate claims in the same entry.",
+          "source_statement": "The third conjecture in the fourth Comments paragraph gives the zero coefficients exactly through the positive-index terms of A000695."
+        },
+        "dependencies": "The target uses Mathlib’s formal power series and finite sets. The source correspondence uses the OEIS offset, generating equation, and definition of the witness sequence.",
+        "domains": "The coefficients are integers. Degrees and exponents are natural numbers, and the OEIS witness index starts at one.",
+        "evidence": {
+          "audit_sha256": "b1122e30c3d17a2c83c5feaa9e851cb615cf2250221b1345788159493ecd54ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1aee0a014390fcdc7b94a255817f749781d7c8cc4d2ce5e5ecc1bc89521199df"
+        },
+        "nonvacuity": "The coefficientwise product realizes the two hypotheses. For each positive degree the coefficient equation uses earlier degrees, giving uniqueness.",
+        "preparer": "site-publication-2db3599e0b1f93583811bc8bb6098203750deb2a",
+        "reviewer": "site-review-gkPeGp2uNVkuQ7SuVu8K9C1663OvFWmN27jRKauOOc4",
+        "source_sha256": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39",
+        "target_digest": "1f59f577bbdece3e18646aefcbd7f9c95a814f10d283ab0331ffeb25152dbc0e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2db3599e0b1f93583811bc8bb6098203750deb2a",
         "sha256": "24e138670979a9074aecf3c29efa394ebf20d233ce9cb51de8724d6b54d3dd39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f59f577bbdece3e18646aefcbd7f9c95a814f10d283ab0331ffeb25152dbc0e"
     }
   }
